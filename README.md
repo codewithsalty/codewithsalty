@@ -1,8 +1,10 @@
-<p align="center"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, AI Engineer"/></p>
+<p align="center"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, Forward Deployed Engineer focused on AI agents"/></p>
 
-<p align="center"><img src="assets/v2/terminal.svg" width="100%" alt="Profile: Salman Khan, AI Engineer in Islamabad, BS AI at NUML, open to work"/></p>
+<p align="center"><img src="assets/v2/terminal.svg" width="100%" alt="Profile: Salman Khan, Forward Deployed Engineer in Islamabad, focused on AI agents, BS AI at NUML, open to FDE roles"/></p>
 
-I build AI systems end to end: the model, the API behind it and the interface people use. Right now that means edge vision, RAG, agents and voice, while I finish my BS in Artificial Intelligence at NUML Islamabad.
+I take AI agents from a real problem to a system people can use. That means working out what is actually needed, building the model, API and interface around it, then deploying it where the work happens.
+
+At DevRolin I worked on voice agents handling live calls and helped cut response latency from 500 ms to 300 ms. For my final year project I led a team of three building retail surveillance designed to run entirely on local hardware, so no footage leaves the shop.
 
 <br/>
 
@@ -10,17 +12,27 @@ I build AI systems end to end: the model, the API behind it and the interface pe
 
 <p align="center">
   <a href="https://surveillixai.com"><img src="assets/v2/p-surveillix.svg" width="49%" alt="Surveillix AI"/></a>
-  <a href="https://github.com/codewithsalty/Suraksha-AI"><img src="assets/v2/p-suraksha.svg" width="49%" alt="Suraksha AI"/></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/codewithsalty/Taleem-AI"><img src="assets/v2/p-taleem.svg" width="49%" alt="Taleem AI"/></a>
-  <a href="https://github.com/codewithsalty/NeuroAssist-Ai"><img src="assets/v2/p-neuroassist.svg" width="49%" alt="NeuroAssist AI"/></a>
+  <img src="assets/v2/p-callrolin.svg" width="49%" alt="CallRolin"/>
 </p>
 
 <p align="center">
   <a href="https://github.com/codewithsalty/aqi-predictor"><img src="assets/v2/p-aqi.svg" width="49%" alt="Pearls AQI"/></a>
-  <img src="assets/v2/p-callrolin.svg" width="49%" alt="CallRolin"/>
+  <a href="https://github.com/codewithsalty/Taleem-AI"><img src="assets/v2/p-taleem.svg" width="49%" alt="Taleem AI"/></a>
+</p>
+
+<p align="center">
+  <a href="https://pearls-aqi.vercel.app"><b>Pearls AQI demo</b></a> &nbsp;·&nbsp;
+  <a href="https://taleem-ai.vercel.app"><b>Taleem demo</b></a> &nbsp;·&nbsp;
+  <a href="https://www.kaggle.com/datasets/codewithsalty/intrusion-surveillix-master-dataset-v3"><b>Surveillix dataset</b></a>
+</p>
+
+<details>
+<summary><b>Four more builds: security, healthcare and threat intelligence</b></summary>
+<br/>
+
+<p align="center">
+  <a href="https://github.com/codewithsalty/Suraksha-AI"><img src="assets/v2/p-suraksha.svg" width="49%" alt="Suraksha AI"/></a>
+  <a href="https://github.com/codewithsalty/NeuroAssist-Ai"><img src="assets/v2/p-neuroassist.svg" width="49%" alt="NeuroAssist AI"/></a>
 </p>
 
 <p align="center">
@@ -30,11 +42,10 @@ I build AI systems end to end: the model, the API behind it and the interface pe
 
 <p align="center">
   <a href="https://suraksha-ai-pakistan.netlify.app"><b>Suraksha demo</b></a> &nbsp;·&nbsp;
-  <a href="https://taleem-ai.vercel.app"><b>Taleem demo</b></a> &nbsp;·&nbsp;
-  <a href="https://neuroassistai.vercel.app"><b>NeuroAssist demo</b></a> &nbsp;·&nbsp;
-  <a href="https://pearls-aqi.vercel.app"><b>Pearls AQI demo</b></a> &nbsp;·&nbsp;
-  <a href="https://www.kaggle.com/datasets/codewithsalty/intrusion-surveillix-master-dataset-v3"><b>Surveillix dataset</b></a>
+  <a href="https://neuroassistai.vercel.app"><b>NeuroAssist demo</b></a>
 </p>
+
+</details>
 
 <details>
 <summary><b>More about Surveillix AI, my final year project</b></summary>
