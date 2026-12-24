@@ -136,7 +136,7 @@ I am also Campus Organizer for Google Developer Groups on Campus NUML, where I h
 
 <p align="center"><a href="https://github.com/codewithsalty"><img src="https://raw.githubusercontent.com/codewithsalty/codewithsalty/output/stats.svg" width="100%" alt="Live GitHub stats"/></a></p>
 
-<p align="center"><a href="https://github.com/codewithsalty"><img src="https://raw.githubusercontent.com/codewithsalty/codewithsalty/output/snake.svg" width="100%" alt="Snake eating my contribution graph"/></a></p>
+<p align="center"><a href="https://github.com/codewithsalty"><img src="https://raw.githubusercontent.com/codewithsalty/codewithsalty/output/snake.svg" width="100%" alt="A snake eating my GitHub contributions from the last 12 months"/></a></p>
 
 <br/>
 
