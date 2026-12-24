@@ -8,6 +8,12 @@ At DevRolin I worked on voice agents handling live calls and helped cut response
 
 <br/>
 
+<h3><img src="assets/v2/s-how.svg" width="100%" alt="How I work"/></h3>
+
+<p align="center"><img src="assets/v2/loop.svg" width="100%" alt="How I work: discover the real problem, build the model, API and interface, deploy to cloud, edge or live calls, measure real use, then feed what I learn back in"/></p>
+
+<br/>
+
 <h3><img src="assets/v2/s-work.svg" width="100%" alt="Selected work"/></h3>
 
 <p align="center">

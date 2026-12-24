@@ -69,12 +69,14 @@ def render(user, today):
     for i, (value, label, sub) in enumerate(tiles):
         x, cx = i * 253.5, i * 253.5 + 119.75
         out.append(
-            f'<rect x="{x + 1}" y="1" width="237.5" height="118" rx="12" fill="#14060A" stroke="#35121A" stroke-width="1.5"/>'
+            f'<rect x="{x + 1}" y="1" width="237.5" height="118" rx="12" fill="url(#bg)" stroke="url(#bd)" stroke-width="1.5"/>'
+            f'<ellipse class="glow" cx="{cx}" cy="44" rx="100" ry="40" fill="url(#gl)" style="animation-delay:{abs(i - 1.5) * 0.3:.2f}s"/>'
+            f'<rect class="trace" x="{x + 1.5}" y="1.5" width="236.5" height="117" rx="12" pathLength="1000"/>'
             f'<text x="{cx}" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="#FF1744">{value:,}</text>'
             f'<text x="{cx}" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#F0F0F0">{label}</text>'
             f'<text x="{cx}" y="100" text-anchor="middle" font-size="12" fill="#9AA3AD">{escape(sub)}</text>'
         )
-    out.append('<rect x="1" y="134" width="998" height="105" rx="12" fill="#14060A" stroke="#35121A" stroke-width="1.5"/>')
+    out.append('<rect x="1" y="134" width="998" height="105" rx="12" fill="url(#bg)" stroke="url(#bd)" stroke-width="1.5"/>')
     langs, x = languages(repos), 24.0
     shown = sum(p for _, p, _ in langs) or 1
     for i, (name, pct, color) in enumerate(langs):
@@ -94,7 +96,14 @@ def render(user, today):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="{title}">'
         f"<title>{title}</title><style>text{{font-family:{MONO}}}"
         "@keyframes in{from{transform:scaleX(0)}}.bar{transform-origin:24px 0;animation:in 1.6s ease-out}"
-        "@media (prefers-reduced-motion:reduce){.bar{animation:none}}</style>" + "".join(out) + "</svg>"
+        "@keyframes trace{to{stroke-dashoffset:-1000}}@keyframes glow{0%,100%{opacity:.4}50%{opacity:1}}"
+        ".trace{fill:none;stroke:#FF1744;stroke-width:2;stroke-linecap:round;stroke-dasharray:70 430;animation:trace 8s linear infinite}"
+        ".glow{animation:glow 4s ease-in-out infinite}"
+        "@media (prefers-reduced-motion:reduce){.bar,.glow{animation:none}.trace{display:none}}</style>"
+        '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0D0507"/><stop offset=".5" stop-color="#1A060C"/><stop offset="1" stop-color="#0D0507"/></linearGradient>'
+        '<linearGradient id="bd" x2="1" y2="1"><stop stop-color="#7A1A30"/><stop offset=".5" stop-color="#2A0E16"/><stop offset="1" stop-color="#7A1A30"/></linearGradient>'
+        '<radialGradient id="gl"><stop stop-color="#DC143C" stop-opacity=".34"/><stop offset="1" stop-color="#DC143C" stop-opacity="0"/></radialGradient></defs>'
+        + "".join(out) + "</svg>"
     )
 
 
