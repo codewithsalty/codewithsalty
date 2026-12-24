@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, Forward Deployed Engineer focused on AI agents"/></p>
+<p align="center"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, Forward Deployed Engineer and AI Engineer"/></p>
 
-<p align="center"><img src="assets/v2/terminal.svg" width="100%" alt="Profile: Salman Khan, Forward Deployed Engineer in Islamabad, focused on AI agents, BS AI at NUML, open to FDE roles"/></p>
+<p align="center"><img src="assets/v2/terminal.svg" width="100%" alt="Profile: Salman Khan, Forward Deployed Engineer and AI Engineer in Islamabad, focused on AI agents, BS AI at NUML, open to FDE roles"/></p>
 
 I take AI agents from a real problem to a system people can use. That means working out what is actually needed, building the model, API and interface around it, then deploying it where the work happens.
 
