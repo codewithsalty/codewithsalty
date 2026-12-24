@@ -1,4 +1,4 @@
-<p align="center"><a href="https://salman-khan.dev"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, Forward Deployed Engineer and AI Engineer. I take AI from a real problem to a system people use. Open to FDE roles."/></a></p>
+<p align="center"><a href="https://salman-khan.dev"><img src="assets/v2/intro-banner.svg" width="100%" alt="Salman Khan, Forward Deployed Engineer and AI Engineer. I take AI from a real problem to a system people use. Open to FDE roles."/></a></p>
 
 <p align="center"><a href="https://salman-khan.dev"><img src="assets/v2/terminal.svg" width="100%" alt="Profile: Salman Khan, Forward Deployed Engineer and AI Engineer in Islamabad, focused on AI agents, BS AI at NUML, open to FDE roles"/></a></p>
 
