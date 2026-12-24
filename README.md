@@ -1,4 +1,4 @@
-<p align="center"><a href="https://salman-khan.dev"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, Forward Deployed Engineer and AI Engineer"/></a></p>
+<p align="center"><a href="https://salman-khan.dev"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, Forward Deployed Engineer and AI Engineer. One AI core deployed to voice, vision, RAG and MLOps"/></a></p>
 
 <p align="center"><a href="https://salman-khan.dev"><img src="assets/v2/terminal.svg" width="100%" alt="Profile: Salman Khan, Forward Deployed Engineer and AI Engineer in Islamabad, focused on AI agents, BS AI at NUML, open to FDE roles"/></a></p>
 
@@ -16,34 +16,53 @@ At DevRolin I worked on voice agents handling live calls and helped cut response
 
 <h3><a href="#readme"><img src="assets/v2/s-work.svg" width="100%" alt="Selected work"/></a></h3>
 
+<p align="center"><a href="https://surveillixai.com"><img src="assets/v2/p-surveillix.svg" width="100%" alt="Surveillix AI: edge AI, multi-agent retail security"/></a></p>
+
 <p align="center">
-  <a href="https://surveillixai.com"><img src="assets/v2/p-surveillix.svg" width="49%" alt="Surveillix AI"/></a>
-  <a href="https://suraksha-ai-pakistan.netlify.app"><img src="assets/v2/p-suraksha.svg" width="49%" alt="Suraksha AI"/></a>
+  <a href="https://surveillixai.com"><img src="assets/v2/b-site.svg" width="30%" alt="Surveillix website"/></a>
+  <a href="https://www.kaggle.com/datasets/codewithsalty/intrusion-surveillix-master-dataset-v3"><img src="assets/v2/b-data.svg" width="30%" alt="Surveillix dataset on Kaggle"/></a>
+</p>
+
+<p align="center"><a href="https://github.com/codewithsalty/Suraksha-AI"><img src="assets/v2/p-suraksha.svg" width="100%" alt="Suraksha AI"/></a></p>
+
+<p align="center">
+  <a href="https://github.com/codewithsalty/Suraksha-AI"><img src="assets/v2/b-code.svg" width="30%" alt="Suraksha AI code on GitHub"/></a>
+  <a href="https://suraksha-ai-pakistan.netlify.app"><img src="assets/v2/b-live.svg" width="30%" alt="Suraksha AI live"/></a>
+</p>
+
+<p align="center"><a href="https://github.com/codewithsalty/aqi-predictor"><img src="assets/v2/p-aqi.svg" width="100%" alt="Pearls AQI"/></a></p>
+
+<p align="center">
+  <a href="https://github.com/codewithsalty/aqi-predictor"><img src="assets/v2/b-code.svg" width="30%" alt="Pearls AQI code on GitHub"/></a>
+  <a href="https://pearls-aqi.vercel.app"><img src="assets/v2/b-live.svg" width="30%" alt="Pearls AQI live"/></a>
+</p>
+
+<p align="center"><a href="https://github.com/codewithsalty/Taleem-AI"><img src="assets/v2/p-taleem.svg" width="100%" alt="Taleem AI"/></a></p>
+
+<p align="center">
+  <a href="https://github.com/codewithsalty/Taleem-AI"><img src="assets/v2/b-code.svg" width="30%" alt="Taleem AI code on GitHub"/></a>
+  <a href="https://taleem-ai.vercel.app"><img src="assets/v2/b-live.svg" width="30%" alt="Taleem AI live"/></a>
+</p>
+
+<p align="center"><a href="https://callrolin.com/"><img src="assets/v2/p-callrolin.svg" width="100%" alt="CallRolin"/></a></p>
+
+<p align="center">
+  <a href="https://callrolin.com/"><img src="assets/v2/b-site.svg" width="30%" alt="CallRolin website"/></a>
+</p>
+
+<p align="center"><a href="https://github.com/codewithsalty/PakistanSecurityMonitor"><img src="assets/v2/p-psm.svg" width="100%" alt="Pakistan Security Monitor"/></a></p>
+
+<p align="center">
+  <a href="https://github.com/codewithsalty/PakistanSecurityMonitor"><img src="assets/v2/b-code.svg" width="30%" alt="Security Monitor code on GitHub"/></a>
+  <a href="https://paksecuritymonitor.streamlit.app"><img src="assets/v2/b-live.svg" width="30%" alt="Security Monitor live"/></a>
 </p>
 
 <p align="center">
-  <a href="https://callrolin.com/"><img src="assets/v2/p-callrolin.svg" width="49%" alt="CallRolin"/></a>
-  <a href="https://paksecuritymonitor.streamlit.app"><img src="assets/v2/p-psm.svg" width="49%" alt="Pakistan Security Monitor"/></a>
-</p>
-
-<p align="center">
-  <a href="https://pearls-aqi.vercel.app"><img src="assets/v2/p-aqi.svg" width="49%" alt="Pearls AQI"/></a>
-  <a href="https://taleem-ai.vercel.app"><img src="assets/v2/p-taleem.svg" width="49%" alt="Taleem AI"/></a>
-</p>
-
-<p align="center">
-  <a href="https://neuroassistai.vercel.app"><img src="assets/v2/p-neuroassist.svg" width="49%" alt="NeuroAssist AI"/></a>
+  <a href="https://github.com/codewithsalty/NeuroAssist-Ai"><img src="assets/v2/p-neuroassist.svg" width="49%" alt="NeuroAssist AI"/></a>
   <a href="https://salman-khan.dev/ai-ml"><img src="assets/v2/p-medguardian.svg" width="49%" alt="MedGuardian AI"/></a>
 </p>
 
-<p align="center">
-  <b>Source code:</b> &nbsp;<a href="https://github.com/codewithsalty/Suraksha-AI">Suraksha</a> &nbsp;·&nbsp;
-  <a href="https://github.com/codewithsalty/PakistanSecurityMonitor">Security Monitor</a> &nbsp;·&nbsp;
-  <a href="https://github.com/codewithsalty/aqi-predictor">Pearls AQI</a> &nbsp;·&nbsp;
-  <a href="https://github.com/codewithsalty/Taleem-AI">Taleem</a> &nbsp;·&nbsp;
-  <a href="https://github.com/codewithsalty/NeuroAssist-Ai">NeuroAssist</a> &nbsp;·&nbsp;
-  <a href="https://www.kaggle.com/datasets/codewithsalty/intrusion-surveillix-master-dataset-v3">Surveillix dataset</a>
-</p>
+<p align="center"><a href="https://neuroassistai.vercel.app"><b>Open NeuroAssist live</b></a></p>
 
 <details>
 <summary><b>More about Surveillix AI, my final year project</b></summary>
