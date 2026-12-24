@@ -1,0 +1,112 @@
+"""Build dist/stats.svg from the GitHub GraphQL API. Standard library only.
+
+Usage: GITHUB_TOKEN=... python scripts/live_stats.py <login> <output.svg>
+"""
+import datetime as dt
+import json
+import os
+import sys
+import urllib.request
+from html import escape
+
+QUERY = """query($login:String!){user(login:$login){
+  followers{totalCount}
+  repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{
+    stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}
+  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
+}}"""
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
+
+
+def fetch(login, token):
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": QUERY, "variables": {"login": login}}).encode(),
+        headers={"Authorization": f"Bearer {token}", "User-Agent": "profile-stats"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as res:
+        body = json.load(res)
+    if body.get("errors") or not (body.get("data") or {}).get("user"):
+        raise SystemExit(f"GitHub API error: {body.get('errors') or 'user not found'}")
+    return body["data"]["user"]
+
+
+def streaks(days, today):
+    """Return (current, longest). A quiet today does not end the current streak."""
+    longest = run = 0
+    past = [d for d in sorted(days, key=lambda d: d["date"]) if d["date"] <= today]
+    for d in past:
+        run = run + 1 if d["contributionCount"] else 0
+        longest = max(longest, run)
+    if past and past[-1]["date"] == today and not past[-1]["contributionCount"]:
+        past.pop()
+    current = 0
+    for d in reversed(past):
+        if not d["contributionCount"]:
+            break
+        current += 1
+    return current, longest
+
+
+def languages(repos, top=6):
+    size, color = {}, {}
+    for repo in repos:
+        for e in repo["languages"]["edges"]:
+            name = e["node"]["name"]
+            size[name] = size.get(name, 0) + e["size"]
+            color[name] = e["node"]["color"] or "#DC143C"
+    total = sum(size.values()) or 1
+    ranked = sorted(size, key=size.get, reverse=True)[:top]
+    return [(n, 100 * size[n] / total, color[n]) for n in ranked]
+
+
+def render(user, today):
+    cal = user["contributionsCollection"]["contributionCalendar"]
+    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
+    current, longest = streaks(days, today)
+    repos = user["repositories"]["nodes"]
+    tiles = [
+        (cal["totalContributions"], "CONTRIBUTIONS", "last 12 months"),
+        (current, "DAY STREAK", f"best this year: {longest}"),
+        (user["repositories"]["totalCount"], "PUBLIC REPOS", "original work"),
+        (sum(r["stargazerCount"] for r in repos), "STARS", f"{user['followers']['totalCount']} followers"),
+    ]
+    out = []
+    for i, (value, label, sub) in enumerate(tiles):
+        x, cx = i * 253.5, i * 253.5 + 119.75
+        out.append(
+            f'<rect x="{x + 1}" y="1" width="237.5" height="118" rx="12" fill="#14060A" stroke="#35121A" stroke-width="1.5"/>'
+            f'<text x="{cx}" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="#FF1744">{value:,}</text>'
+            f'<text x="{cx}" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#F0F0F0">{label}</text>'
+            f'<text x="{cx}" y="100" text-anchor="middle" font-size="12" fill="#9AA3AD">{escape(sub)}</text>'
+        )
+    out.append('<rect x="1" y="134" width="998" height="105" rx="12" fill="#14060A" stroke="#35121A" stroke-width="1.5"/>')
+    langs, x = languages(repos), 24.0
+    shown = sum(p for _, p, _ in langs) or 1
+    for i, (name, pct, color) in enumerate(langs):
+        w = 952 * pct / shown
+        out.append(f'<rect class="bar" x="{x:.1f}" y="158" width="{w:.1f}" height="14" fill="{color}"/>')
+        cx = 24 + 952 / len(langs) * (i + 0.5)
+        label = f"{name} {pct:.1f}%"
+        size = min(13, 150 / (len(label) * 0.6))
+        half = len(label) * size * 0.3
+        out.append(
+            f'<circle cx="{cx - half - 6:.1f}" cy="207" r="5" fill="{color}"/>'
+            f'<text x="{cx + 6:.1f}" y="211.5" text-anchor="middle" font-size="{size:.1f}" fill="#C9D1D9">{escape(label)}</text>'
+        )
+        x += w
+    title = "; ".join(f"{label.lower()}: {value}" for value, label, _ in tiles)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-label="{title}">'
+        f"<title>{title}</title><style>text{{font-family:{MONO}}}"
+        "@keyframes in{from{transform:scaleX(0)}}.bar{transform-origin:24px 0;animation:in 1.6s ease-out}"
+        "@media (prefers-reduced-motion:reduce){.bar{animation:none}}</style>" + "".join(out) + "</svg>"
+    )
+
+
+if __name__ == "__main__":
+    login, path = sys.argv[1:3]
+    svg = render(fetch(login, os.environ["GITHUB_TOKEN"]), dt.datetime.now(dt.timezone.utc).date().isoformat())
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(svg)

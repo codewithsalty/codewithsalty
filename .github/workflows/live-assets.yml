@@ -1,0 +1,37 @@
+name: Live assets
+on:
+  schedule:
+    - cron: "23 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+# Pushing to the output branch needs write access; the default token is read-only.
+permissions:
+  contents: write
+concurrency:
+  group: live-assets
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: dist/snake.svg?color_snake=#FF1744&color_dots=#1A0A0F,#4A0D18,#7D1027,#B3132F,#FF1744
+      - name: Stats card
+        run: python3 scripts/live_stats.py "$GITHUB_REPOSITORY_OWNER" dist/stats.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to the output branch
+        run: |
+          cd dist
+          git init -q -b output
+          git add snake.svg stats.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update live assets"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
