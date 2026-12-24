@@ -10,9 +10,8 @@ import urllib.request
 from html import escape
 
 QUERY = """query($login:String!){user(login:$login){
-  followers{totalCount}
   repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{
-    stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}
+    languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}
   contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
 }}"""
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
@@ -31,21 +30,15 @@ def fetch(login, token):
     return body["data"]["user"]
 
 
-def streaks(days, today):
-    """Return (current, longest). A quiet today does not end the current streak."""
-    longest = run = 0
-    past = [d for d in sorted(days, key=lambda d: d["date"]) if d["date"] <= today]
-    for d in past:
-        run = run + 1 if d["contributionCount"] else 0
-        longest = max(longest, run)
-    if past and past[-1]["date"] == today and not past[-1]["contributionCount"]:
-        past.pop()
-    current = 0
-    for d in reversed(past):
-        if not d["contributionCount"]:
+def best_streak(days, today):
+    """Return the longest run of consecutive days with a contribution."""
+    best = run = 0
+    for d in sorted(days, key=lambda d: d["date"]):
+        if d["date"] > today:
             break
-        current += 1
-    return current, longest
+        run = run + 1 if d["contributionCount"] else 0
+        best = max(best, run)
+    return best
 
 
 def languages(repos, top=6):
@@ -63,13 +56,14 @@ def languages(repos, top=6):
 def render(user, today):
     cal = user["contributionsCollection"]["contributionCalendar"]
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
-    current, longest = streaks(days, today)
+    best = best_streak(days, today)
     repos = user["repositories"]["nodes"]
+    used = {e["node"]["name"] for repo in repos for e in repo["languages"]["edges"]}
     tiles = [
         (cal["totalContributions"], "CONTRIBUTIONS", "last 12 months"),
-        (current, "DAY STREAK", f"best this year: {longest}"),
+        (best, "BEST STREAK", "day in a row" if best == 1 else "days in a row"),
         (user["repositories"]["totalCount"], "PUBLIC REPOS", "original work"),
-        (sum(r["stargazerCount"] for r in repos), "STARS", f"{user['followers']['totalCount']} followers"),
+        (len(used), "LANGUAGES", "across public repos"),
     ]
     out = []
     for i, (value, label, sub) in enumerate(tiles):
@@ -88,7 +82,7 @@ def render(user, today):
         out.append(f'<rect class="bar" x="{x:.1f}" y="158" width="{w:.1f}" height="14" fill="{color}"/>')
         cx = 24 + 952 / len(langs) * (i + 0.5)
         label = f"{name} {pct:.1f}%"
-        size = min(13, 150 / (len(label) * 0.6))
+        size = min(13, 138 / (len(label) * 0.6))
         half = len(label) * size * 0.3
         out.append(
             f'<circle cx="{cx - half - 6:.1f}" cy="207" r="5" fill="{color}"/>'
