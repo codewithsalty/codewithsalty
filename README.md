@@ -1,7 +1,5 @@
 <p align="center"><img src="assets/v2/hero.svg" width="100%" alt="Salman Khan, AI Engineer"/></p>
 
-<p align="center"><img src="assets/v2/avatar.gif" width="240" alt="Animated portrait of Salman Khan in red sunglasses"/></p>
-
 <p align="center"><img src="assets/v2/terminal.svg" width="100%" alt="Profile: Salman Khan, AI Engineer in Islamabad, BS AI at NUML, open to work"/></p>
 
 I build AI systems end to end: the model, the API behind it and the interface people use. Right now that means edge vision, RAG, agents and voice, while I finish my BS in Artificial Intelligence at NUML Islamabad.
